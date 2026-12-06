@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Cumpleaños · IPUC Café Madrid</title>
+  <meta name="description" content="Sistema de gestión de cumpleaños de los hermanos de IPUC Café Madrid">
+  <meta name="theme-color" content="#102A4E">
+  <link rel="icon" type="image/png" href="images/Logo-ipuc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#calendario">Saltar al contenido</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="IPUC Café Madrid — inicio">
+        <span class="brand-mark"><img class="brand-logo" src="images/Logo-ipuc.png" alt="Logo IPUC"></span>
+        <span class="brand-text">
+          <span class="brand-name">IPUC Café Madrid</span>
+          <span class="brand-sub">Gestión de cumpleaños</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a class="nav-link" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#calendario">Calendario</a>
+        <a class="nav-link" href="#proximos">Próximos</a>
+        <a class="nav-link" href="#hermanos">Hermanos</a>
+        <a class="nav-cta" href="#registrar">+ Registrar</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>IPUC Café Madrid</p>
+          <h1 class="hero-title">El cumpleaños de cada hermano debe ser <em>celebrado</em></h1>
+          <p class="hero-sub">Registra los cumpleaños de la congregación, míralos en el calendario y no vuelvas a olvidar felicitar a ningun hermano.</p>
+          <div class="hero-actions">
+            <a class="btn btn--gold" href="#registrar">Registrar cumpleaños</a>
+            <a class="btn btn--ghost" href="#calendario">Ver calendario</a>
+          </div>
+        </div>
+
+        <aside class="featured" id="featured" aria-live="polite">
+          <!-- Se genera con JS -->
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats" id="stats">
+          <div class="stat"><dt>Hermanos registrados</dt><dd id="statTotal">0</dd></div>
+          <div class="stat"><dt>Cumplen este mes</dt><dd id="statMes">0</dd></div>
+          <div class="stat"><dt>En los próximos 7 días</dt><dd id="statSemana">0</dd></div>
+          <div class="stat"><dt>Cumplen hoy</dt><dd id="statHoy">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Calendario ============ -->
+    <section class="section section--gray" id="calendario">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span>Calendario</p>
+          <h2 class="h2">Calendario de cumpleaños</h2>
+          <p class="section-sub">Cambia entre vista mensual, semanal o anual. Toca cualquier día para ver quién cumple años.</p>
+        </div>
+
+        <div class="cal-layout">
+          <div class="cal-card">
+            <div class="cal-toolbar">
+              <div class="cal-tabs" role="tablist" aria-label="Vista del calendario">
+                <button class="cal-tab is-active" role="tab" aria-selected="true" data-view="month">Mensual</button>
+                <button class="cal-tab" role="tab" aria-selected="false" data-view="week">Semanal</button>
+                <button class="cal-tab" role="tab" aria-selected="false" data-view="year">Anual</button>
+              </div>
+              <div class="cal-nav">
+                <button class="icon-btn" id="calPrev" aria-label="Anterior">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h3 class="cal-title" id="calTitle" aria-live="polite">—</h3>
+                <button class="icon-btn" id="calNext" aria-label="Siguiente">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="btn btn--small btn--outline" id="calToday">Hoy</button>
+              </div>
+            </div>
+            <div id="calBody" class="cal-body"></div>
+            <p class="cal-legend"><i class="dot dot--gold"></i> Cumpleaños <i class="dot dot--ring"></i> Hoy <i class="dot dot--navy"></i> Día seleccionado</p>
+          </div>
+
+          <aside class="day-panel" id="dayPanel" aria-live="polite">
+            <!-- Detalle del día (JS) -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Próximos ============ -->
+    <section class="section section--navy" id="proximos">
+      <div class="wrap">
+        <div class="section-head section-head--light section-head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Lo que viene</p>
+            <h2 class="h2">Próximos cumpleaños</h2>
+          </div>
+          <div class="seg" role="group" aria-label="Rango de días">
+            <button class="seg-btn is-active" data-range="30">30 días</button>
+            <button class="seg-btn" data-range="90">90 días</button>
+            <button class="seg-btn" data-range="365">1 año</button>
+          </div>
+        </div>
+        <ul class="upcoming" id="upcomingList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ Registro + Lista ============ -->
+    <section class="section section--white" id="hermanos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow-dot"></span>Congregación</p>
+          <h2 class="h2">Registrar y administrar hermanos</h2>
+        </div>
+
+        <div class="manage-layout">
+          <!-- Formulario -->
+          <div class="card form-card" id="registrar">
+            <h3 class="card-title" id="formTitle">Añadir cumpleaños</h3>
+            <form id="registroForm" novalidate autocomplete="off">
+              <div class="field">
+                <label class="form-label" for="nombre">Nombre del hermano o hermana</label>
+                <input type="text" class="form-control" id="nombre" maxlength="80" placeholder="Ej: Elias mejía" required>
+                <p class="field-error" id="err-nombre" role="alert"></p>
+              </div>
+
+              <fieldset class="field">
+                <legend class="form-label">Fecha de cumpleaños</legend>
+                <div class="date-row">
+                  <select class="form-control" id="dia" aria-label="Día"></select>
+                  <select class="form-control" id="mes" aria-label="Mes"></select>
+                  <input type="number" class="form-control" id="anio" inputmode="numeric" placeholder="Año" aria-label="Año de nacimiento (opcional)" min="1900">
+                </div>
+                <p class="field-hint">Si no sabes el año, déjalo vacío: igual aparecerá cada año.</p>
+                <p class="field-error" id="err-fecha" role="alert"></p>
+              </fieldset>
+
+              <div class="field">
+                <label class="form-label" for="tel">WhatsApp <span class="optional">(opcional)</span></label>
+                <input type="tel" class="form-control" id="tel" inputmode="tel" maxlength="20" placeholder="Ej: 300 123 4567">
+                <p class="field-hint">Con número podrás enviar el saludo con un toque.</p>
+                <p class="field-error" id="err-tel" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--gold" id="submitBtn">Registrar hermano</button>
+                <button type="button" class="btn btn--outline" id="cancelEdit" hidden>Cancelar</button>
+              </div>
+            </form>
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Los datos se guardan solo en este navegador. Usa <strong>Exportar copia</strong> para respaldarlos.</span>
+            </p>
+          </div>
+
+          <!-- Lista -->
+          <div class="list-col">
+            <div class="list-tools">
+              <label class="search">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="buscar" placeholder="Buscar por nombre…" aria-label="Buscar por nombre">
+              </label>
+              <select class="form-control form-control--small" id="filtroMes" aria-label="Filtrar por mes"></select>
+              <select class="form-control form-control--small" id="orden" aria-label="Ordenar por">
+                <option value="proximo">Más próximos primero</option>
+                <option value="nombre">Nombre (A–Z)</option>
+                <option value="mes">Mes del año</option>
+              </select>
+            </div>
+
+            <p class="list-count" id="listCount" aria-live="polite"></p>
+            <ul class="people" id="peopleList"></ul>
+
+            <div class="data-tools">
+              <span class="data-tools-title">Datos</span>
+              <button class="btn btn--small btn--outline" data-export="json">Exportar copia</button>
+              <button class="btn btn--small btn--outline" data-export="csv">Excel (CSV)</button>
+              <button class="btn btn--small btn--outline" data-export="ics">Calendario (.ics)</button>
+              <button class="btn btn--small btn--outline" id="importBtn">Importar copia</button>
+              <button class="btn btn--small btn--outline" id="printBtn">Imprimir</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="images/Logo-ipuc.png" alt="Logo IPUC">
+        <div>
+          <strong>IPUC Café Madrid</strong>
+          <span>Gestión de cumpleaños de los hermanos</span>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#calendario">Calendario</a>
+        <a href="#proximos">Próximos</a>
+        <a href="#hermanos">Hermanos</a>
+      </nav>
+      <p class="footer-legal">«Un Señor, una fe, un bautismo.» — Efesios 4:5</p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
