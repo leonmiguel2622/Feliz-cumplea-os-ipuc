@@ -125,7 +125,7 @@
   function waLink(h) {
     var t = h.tel; if (!t) return '';
     if (t.length === 10) t = '57' + t;
-    var msg = '¡Feliz cumpleaños, ' + h.nombre + '! 🎂 Que Dios te bendiga grandemente en este nuevo año de vida. 🙏';
+    var msg = '¡Feliz cumpleaños hn@, ' + h.nombre + '! 🎂 Que Dios te bendiga grandemente en este nuevo año de vida. 🙏';
     return 'https://wa.me/' + t + '?text=' + encodeURIComponent(msg);
   }
 
